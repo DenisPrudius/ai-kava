@@ -1,0 +1,48 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>AI-KAVA</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="icon" href="{% static 'images/logo.png' %}" type="image/x-icon">
+</head>
+<body>
+
+    <h1>Привіт, я AI-KAVA</h1>
+
+    <form method="post">
+        {% csrf_token %}
+        <textarea name="user_input" rows="4" placeholder="Введи своє питання, і я тобі допоможу ...">{{ user_input }}</textarea>
+        <button type="submit">Запитати AI-KAVA</button>
+        <button type="submit" name="clear_history" style="background: #888; margin-top: 10px;">Очистити історію</button>
+    </form>
+
+    {% if response %}
+    <div class="response-box">
+        <h2>Відповідь:</h2>
+        <p id="typing-text" class="typing"></p>
+    </div>
+    {% endif %}
+
+    {% if response %}
+    <script>
+        const text = `{{ response|escapejs }}`;
+        const element = document.getElementById("typing-text");
+        let index = 0;
+
+        function typeLetter() {
+            if(index < text.length) {
+                element.textContent += text[index];
+                index++;
+                setTimeout(typeLetter, 40);
+            }
+        }
+
+        typeLetter();
+    </script>
+    {% endif %}
+
+</body>
+</html>
+
